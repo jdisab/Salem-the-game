@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salem: The Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <section id="startScreen" class="screen start-screen active">
+      <div class="poster-card">
+        <div class="broom">✦ 🧹 ✦</div>
+        <h1>SALEM:<br><span>THE GAME</span></h1>
+        <p class="tagline">making history since 1692</p>
+        <p class="pitch">Move to Salem. Start with zero followers. Become a local legend.</p>
+        <button id="beginBtn" class="primary-btn">Start Your Salem Story</button>
+      </div>
+    </section>
+
+    <section id="creatorScreen" class="screen creator-screen">
+      <div class="panel wide-panel">
+        <h2>Create Your Salem Influencer</h2>
+        <p class="muted">You arrive with a phone, a suitcase, and absolutely no audience.</p>
+
+        <div class="form-grid">
+          <label>
+            Name
+            <input id="playerName" type="text" placeholder="Rowan" maxlength="22" />
+          </label>
+          <label>
+            TikTok Handle
+            <input id="playerHandle" type="text" placeholder="@newtosalem" maxlength="24" />
+          </label>
+        </div>
+
+        <h3>Avatar</h3>
+        <div class="avatar-grid" id="avatarGrid">
+          <button class="avatar-card selected" data-gender="guy" data-style="clean-cut">
+            <span class="avatar-emoji">👨‍💼</span>
+            <strong>Guy</strong>
+            <small>Clean Cut</small>
+          </button>
+          <button class="avatar-card" data-gender="girl" data-style="clean-cut">
+            <span class="avatar-emoji">👩‍💼</span>
+            <strong>Girl</strong>
+            <small>Clean Cut</small>
+          </button>
+          <button class="avatar-card" data-gender="guy" data-style="goth">
+            <span class="avatar-emoji">🧛‍♂️</span>
+            <strong>Guy</strong>
+            <small>Goth</small>
+          </button>
+          <button class="avatar-card" data-gender="girl" data-style="goth">
+            <span class="avatar-emoji">🧛‍♀️</span>
+            <strong>Girl</strong>
+            <small>Goth</small>
+          </button>
+        </div>
+
+        <h3>Creator Angle</h3>
+        <div class="creator-options" id="creatorOptions">
+          <button class="option-pill selected" data-angle="cozy">Cozy Local Guide</button>
+          <button class="option-pill" data-angle="truth">Spooky Truth-Seeker</button>
+          <button class="option-pill" data-angle="chaos">Chaos Witch Tourist</button>
+          <button class="option-pill" data-angle="history">Serious History Person</button>
+        </div>
+
+        <button id="createBtn" class="primary-btn">Move to Salem</button>
+      </div>
+    </section>
+
+    <main id="gameScreen" class="screen game-screen">
+      <aside class="sidebar">
+        <div class="profile-card">
+          <div id="avatarIcon" class="profile-avatar">👨‍💼</div>
+          <div>
+            <h2 id="profileName">Rowan</h2>
+            <p id="profileHandle">@newtosalem</p>
+            <p id="profileStyle" class="mini-label">clean-cut guy · cozy</p>
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <h3>Stats</h3>
+          <div id="statsList"></div>
+        </div>
+
+        <div class="stats-card">
+          <h3>Clues & Identity</h3>
+          <ul id="clueList" class="clue-list"></ul>
+        </div>
+      </aside>
+
+      <section class="story-panel">
+        <div id="sceneArt" class="scene-art harbor-art"></div>
+        <div class="scene-meta">
+          <span id="chapterLabel">Chapter One</span>
+          <span id="locationLabel">Salem</span>
+        </div>
+        <h1 id="sceneTitle">Scene Title</h1>
+        <div id="sceneBody" class="scene-body"></div>
+        <div id="voiceBox" class="voice-box"></div>
+        <div id="choices" class="choices"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
